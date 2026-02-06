@@ -1,5 +1,20 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <sstream>
+
+std::vector<std::string> parse_input(std::string input) {
+    std::vector<std::string> tokens;
+    std::stringstream ss(input);
+    std::string temp;
+
+    // This automatically handles multiple spaces between words
+    while (ss >> temp) {
+        tokens.push_back(temp);
+    }
+    return tokens;
+}
+
 
 int main() {
   // Flush after every std::cout / std:cerr
@@ -10,12 +25,16 @@ int main() {
   while(true){
     std::cout << "$ ";
     std::string command;
-    // std::getline(std::cin,command);
-    std::cin>>command;
+    std::getline(std::cin,command);
+    std::vector<std::string> tokens = parse_input(command);
     if(command == "exit") break;
-    else if(command == "echo"){
-      std::string data;
-      std::getline(std::cin,data);
+    if(!tokens.empty() && tokens[0] == "echo"){
+      std::string data = "";
+      for(int i = 1;i < tokens.size() - 1;i++){
+        data += tokens[i];
+        data += " ";
+      }
+      data += tokens[tokens.size() - 1];
       std::cout<<data<<'\n';
     }
     else std::cout <<command<<": command not found"<<'\n';
