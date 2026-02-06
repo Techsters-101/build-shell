@@ -10,7 +10,8 @@ int main() {
   while(true){
     std::cout << "$ ";
     std::string command;
-    std::getline(std::cin,command);
+    // std::getline(std::cin,command);
+    std::cin>>command;
     if(command == "exit") break;
     else if(command == "echo"){
       std::string data;
