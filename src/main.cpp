@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <sstream>
+#include <unistd.h>
 
 std::vector<std::string> parse_input(std::string input) {
     std::vector<std::string> tokens;
@@ -15,6 +16,21 @@ std::vector<std::string> parse_input(std::string input) {
     return tokens;
 }
 
+std::string getpath(std::string command){
+  const char* path_env = getenv("PATH");
+  if(!path_env) return "";
+
+  std::string path_str = path_env;
+  std::stringstream ss(path_str);
+  std::string directory;
+  while(getline(ss,directory,':')){
+    std::string full_path = directory + "/" + command;
+    if (access(full_path.c_str(), X_OK) == 0) {
+            return full_path; // Found it!
+        }
+  }
+  return "";
+}
 
 int main() {
   // Flush after every std::cout / std:cerr
@@ -22,6 +38,7 @@ int main() {
   std::cerr << std::unitbuf;
 
   // TODO: Uncomment the code below to pass the first stage
+  
   while(true){
     std::cout << "$ ";
     std::string command;
@@ -43,7 +60,13 @@ int main() {
         std::cout<<comm<<" is a shell builtin"<<'\n';
       }
       else{
-        std::cout<<comm<<": not found"<<'\n';
+        string path = find_in_path(input);
+    if (!path.empty()) {
+        // Execute it (for later stages) or print it (for 'type' command)
+        cout << input << " is " << path << endl;
+    } else {
+        cout << input << ": not found" << endl;
+    }
       }
     }
     else std::cout <<command<<": command not found"<<'\n';
