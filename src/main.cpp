@@ -37,6 +37,15 @@ int main() {
       data += tokens[tokens.size() - 1];
       std::cout<<data<<'\n';
     }
+    if(!tokens.empty() && tokens[0] == "type"){
+      std::string comm = tokens[1];
+      if(comm == "echo" || comm == "type" || comm == "exit"){
+        std::cout<<comm<<" is a shell builtin"<<'\n';
+      }
+      else{
+        std::cout<<comm<<": not found"<<'\n';
+      }
+    }
     else std::cout <<command<<": command not found"<<'\n';
   }
   
