@@ -9,5 +9,5 @@ int main() {
   // TODO: Uncomment the code below to pass the first stage
   std::string command;
   std::getline(std::cin,command);
-  std::cout << "command not found";
+  std::cout <<command<<":command not found"<<'\n';
 }
