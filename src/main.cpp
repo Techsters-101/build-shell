@@ -12,10 +12,10 @@ int main() {
     std::string command;
     std::getline(std::cin,command);
     if(command == "exit") break;
-    if(command == "echo"){
+    else if(command == "echo"){
       std::string data;
       std::getline(std::cin,data);
-      std::cout <<"echo "<<data<<'\n';
+      std::cout<<data<<'\n';
     }
     else std::cout <<command<<": command not found"<<'\n';
   }
