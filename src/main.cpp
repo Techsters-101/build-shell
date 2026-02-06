@@ -60,13 +60,13 @@ int main() {
         std::cout<<comm<<" is a shell builtin"<<'\n';
       }
       else{
-        string path = find_in_path(input);
-    if (!path.empty()) {
-        // Execute it (for later stages) or print it (for 'type' command)
-        cout << input << " is " << path << endl;
-    } else {
-        cout << input << ": not found" << endl;
-    }
+        std::string path = getpath(comm);
+        if (!path.empty()) {
+            // Execute it (for later stages) or print it (for 'type' command)
+            std::cout << comm << " is " << path << std::endl;
+        } else {
+            std::cout << comm << ": not found" << std::endl;
+        }
       }
     }
     else std::cout <<command<<": command not found"<<'\n';
